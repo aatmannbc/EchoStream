@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EchoStream</title>
+    <link rel="stylesheet" href="popup.css" />
+    <style>
+      body { min-width: 500px; }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <h1>EchoStream</h1>
+
+      <section class="card">
+        <p class="label">Page title</p>
+        <p id="page-title" class="title">Loading...</p>
+      </section>
+
+      <section class="card">
+        <label class="label" for="api-key">Groq API key</label>
+        <input id="api-key" type="password" placeholder="Paste Groq API key" />
+      </section>
+
+      <section class="card">
+        <label class="label" for="mode">Mode</label>
+        <select id="mode">
+          <option value="short">Short Summary</option>
+          <option value="podcast">Podcast Style</option>
+          <option value="full">Full Length</option>
+        </select>
+      </section>
+
+      <button id="generate-btn">Generate Audio</button>
+      <p id="loading" class="loading hidden">Generating script and audio...</p>
+      <p id="error" class="error hidden"></p>
+
+      <section id="script-section" class="card hidden">
+        <p class="label">Script preview</p>
+        <pre id="script-preview"></pre>
+      </section>
+
+      <section id="audio-section" class="card hidden">
+        <p class="label">Audio</p>
+        <div id="audio-container"></div>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
